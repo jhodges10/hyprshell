@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.10.0](https://github.com/H3rmt/hyprshell/compare/v4.9.2...v4.10.0) (2026-03-02)
+
+
+### Features
+
+* added exclude workspaces by regex ([83677d8](https://github.com/H3rmt/hyprshell/commit/83677d89dbc38ee05605f60d0fc292461e6a3ca1))
+* added fuzzy search to launcher ([b43771b](https://github.com/H3rmt/hyprshell/commit/b43771b47738707c7b2ec2ea2487620095d32414))
+
+
+### Bug Fixes
+
+* added close window functionality to overview ([18c9e08](https://github.com/H3rmt/hyprshell/commit/18c9e081b2f97ffe1809099d5ee48762208d2751))
+* added softstart for application ([18c9e08](https://github.com/H3rmt/hyprshell/commit/18c9e081b2f97ffe1809099d5ee48762208d2751))
+* bundle multiple plugin versions to support wider range of hyprland versions ([6dda9b3](https://github.com/H3rmt/hyprshell/commit/6dda9b3be638464a9800766147b8a6f12f2cda11))
+* **nix-flake:** update flake.lock ([4c604e9](https://github.com/H3rmt/hyprshell/commit/4c604e97866c0ae31cbe2023c076d086a783a54d))
+* **nix-flake:** update flake.lock ([da82339](https://github.com/H3rmt/hyprshell/commit/da8233956b01360d4c00e6c39606e57961077f0a))
+* **nix-flake:** update flake.lock ([d9fb7fb](https://github.com/H3rmt/hyprshell/commit/d9fb7fbac0e8cd575955859852d831cb87515a9f))
+* **nix-flake:** update flake.lock ([68fcd56](https://github.com/H3rmt/hyprshell/commit/68fcd5616339d7609db9a47cf7c3cf504d48deb5))
+* rework closing of windows in switch mode ([9906e0e](https://github.com/H3rmt/hyprshell/commit/9906e0e92ff935b5dfaa00ff6e79e4c0d570fef3))
+* update plugin to new hyprland plugin api ([d538eb0](https://github.com/H3rmt/hyprshell/commit/d538eb0b83a3d469fe0f0538e18a50e8bd57d92f))
+
+
+### Documentation
+
+* update README.md ([9906e0e](https://github.com/H3rmt/hyprshell/commit/9906e0e92ff935b5dfaa00ff6e79e4c0d570fef3))
+
 ## [4.9.2](https://github.com/H3rmt/hyprshell/compare/v4.9.1...v4.9.2) (2026-01-06)
 
 
