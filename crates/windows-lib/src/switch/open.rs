@@ -8,7 +8,7 @@ use core_lib::{ClientData, ClientId, WarnWithDetails};
 use exec_lib::{get_current_monitor, set_no_follow_mouse};
 use relm4::adw::gtk::gdk::Cursor;
 use relm4::adw::gtk::prelude::*;
-use relm4::adw::gtk::{Button, Fixed, Frame, Image, Label, Overflow, Overlay, pango};
+use relm4::adw::gtk::{Align, Box as GtkBox, Button, Fixed, Frame, Image, Label, Orientation, Overflow, Overlay, pango};
 use std::borrow::Cow;
 use tracing::{debug_span, trace};
 
@@ -195,12 +195,18 @@ pub fn open_switch(data: &mut WindowsSwitchData, config: &OpenSwitch) -> anyhow:
                 let client_label = Label::builder()
                     .label(title)
                     .overflow(Overflow::Visible)
-                    .margin_start(6)
+                    .css_classes(["client-label"])
                     .ellipsize(pango::EllipsizeMode::End)
+                    .max_width_chars(18)
+                    .halign(Align::Center)
                     .build();
-                let client_frame = Frame::builder()
-                    .label_xalign(0.5)
-                    .label_widget(&client_label)
+
+                // Icon wrapper - this gets the selection highlight (square around icon only)
+                let icon_wrapper = GtkBox::builder()
+                    .orientation(Orientation::Vertical)
+                    .halign(Align::Center)
+                    .valign(Align::Center)
+                    .css_classes(["client-icon-wrapper"])
                     .build();
 
                 // hide picture if client so small
@@ -218,24 +224,26 @@ pub fn open_switch(data: &mut WindowsSwitchData, config: &OpenSwitch) -> anyhow:
                         image.add_css_class("monochrome");
                     }
                     set_icon(&client.class, client.pid, &image);
-                    client_frame.set_child(Some(&image));
+                    icon_wrapper.append(&image);
                 }
 
+                // Outer vertical box: icon wrapper on top, label below
+                let client_box = GtkBox::builder()
+                    .orientation(Orientation::Vertical)
+                    .halign(Align::Center)
+                    .valign(Align::Center)
+                    .spacing(6)
+                    .build();
+
+                client_box.append(&icon_wrapper);
+                client_box.append(&client_label);
+
                 let client_overlay = Overlay::builder()
-                    .overflow(Overflow::Hidden)
-                    .child(&client_frame)
+                    .child(&client_box)
                     .build();
                 let button = Button::builder()
                     .child(&client_overlay)
                     .css_classes(["client", "no-hover"])
-                    .width_request(scale(
-                        (f32::from(current_monitor.width) / current_monitor.scale) as i16,
-                        data.config.scale,
-                    ))
-                    .height_request(scale(
-                        (f32::from(current_monitor.height) / current_monitor.scale) as i16,
-                        data.config.scale,
-                    ))
                     .build();
                 button.set_cursor(Cursor::from_name("pointer", None).as_ref());
 

@@ -27,8 +27,8 @@ pub fn create_windows_switch_window(
     let clients_flow = FlowBox::builder()
         .selection_mode(SelectionMode::None)
         .orientation(Orientation::Horizontal)
-        .max_children_per_line(u32::from(windows.items_per_row))
-        .min_children_per_line(u32::from(windows.items_per_row))
+        .max_children_per_line(20)
+        .min_children_per_line(20)
         .build();
 
     let clients_flow_overlay = Overlay::builder()
